@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step 2 | Riuam</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+</head>
+<body>
+    <div class="background-overlay"></div>
+    <div class="container">
+        <div class="glass-panel">
+            <h1>🛡️ Step 2</h1>
+            <p class="description">ロボットでないことを証明して<br>認証を完了させてください。</p>
+            
+            <div class="h-captcha" 
+                 data-sitekey="10000000-ffff-ffff-ffff-000000000001" 
+                 data-callback="onCaptchaSuccess"></div>
+
+            <button id="finish-btn" class="verify-btn" disabled>完了させる</button>
+        </div>
+    </div>
+
+    <script>
+        // キャプチャが成功した時に呼ばれる関数
+        function onCaptchaSuccess(token) {
+            console.log("hCaptcha成功！");
+            const btn = document.getElementById('finish-btn');
+            btn.disabled = false; // ボタンを押せるようにする
+            btn.style.opacity = "1"; // 見た目も分かりやすく
+        }
+
+        // ボタンを押した時の処理
+        document.getElementById('finish-btn').addEventListener('click', () => {
+            console.log("ログインページへ移動します...");
+            // Discordログインの部屋（/login）へ飛ばす
+            window.location.href = '/login';
+        });
+    </script>
+</body>
+</html>

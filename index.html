@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify | Riuam</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    <div class="container">
+        <div class="glass-panel">
+            <h1>🛡️ Verification</h1>
+            <p class="description">あなたは人間ですか？<br>進むには下のチェックを完了させてください。</p>
+            
+            <div class="fake-captcha" id="step1">
+                <input type="checkbox" id="human-check">
+                <label for="human-check">私はロボットではありません</label>
+            </div>
+
+            <button id="verify-btn" disabled>認証する</button>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
